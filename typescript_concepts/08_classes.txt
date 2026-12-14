@@ -1,0 +1,48 @@
+8. Classes
+==========
+
+What it is:
+A class is a blueprint for creating objects with properties and methods.
+
+Why it is useful:
+- Great for organizing related behavior
+- Common in larger applications
+
+Simple example:
+```ts
+class Person {
+  name: string;
+
+  constructor(name: string) {
+    this.name = name;
+  }
+
+  greet() {
+    console.log("Hello, " + this.name);
+  }
+}
+
+let p = new Person("Alice");
+p.greet();
+```
+
+How to use it in your code:
+- Use classes when you need reusable object logic
+
+Practice example:
+```ts
+class Car {
+  brand: string;
+
+  constructor(brand: string) {
+    this.brand = brand;
+  }
+
+  showBrand() {
+    console.log(this.brand);
+  }
+}
+
+let myCar = new Car("Tesla");
+myCar.showBrand();
+```

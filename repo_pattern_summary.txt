@@ -1,0 +1,93 @@
+Repository Pattern Summary
+==========================
+
+Simple tree view:
+
+PlaywrightTypescriptInterview/
+├── tests/
+│   └── example.spec.ts
+├── src/
+│   ├── pages/
+│   │   └── pageLibrary.json
+│   ├── support/
+│   │   ├── action.ts
+│   │   ├── check.ts
+│   │   ├── fixture.ts
+│   │   ├── apiFixture.ts
+│   │   └── utility/
+│   │       ├── apiAction.ts
+│   │       ├── apiEndpoints.ts
+│   │       ├── apiPayloads.ts
+│   │       ├── customerActions.ts
+│   │       ├── customerFactory.ts
+│   │       ├── dbLevelUtility.ts
+│   │       ├── fetchTestData.ts
+│   │       ├── global-setup.ts
+│   │       └── jwtHelper.ts
+│   ├── testData/
+│   │   ├── staticTestData.ts
+│   │   └── dataBuilder.ts
+│   └── utils/
+│       ├── compareImages.ts
+│       └── helper.ts
+├── config/
+│   ├── environment-properties.ts   5.Single source of truth for all env config 
+│   └── config.ts
+├── scripts/
+│   └── rerun-failed-tests.sh
+├── codefresh/
+│   ├── job.yaml
+│   └── variables/
+├── .github/
+├── cacerts/
+├── package.json   -> 3.Scripts dependancies, engine requirements 
+├── playwright.config.ts   ->1. Single Playwright configuration entry point
+├── eslint.config.js
+├── .prettierrc.json
+├── Claude.md   ->4.Project guidance/documentation for AI Coding
+└── tsconfig.json  ->2.Typescript compiler configuration
+
+Implemented folder responsibilities:
+- tests/: UI, API contract, accessibility, integration, smoke, and utility suites.
+- src/pages/: Page Object Model classes for login and secure-area workflows.
+- src/support/: Action/check helpers, custom fixtures, customer factories, and global setup.
+- src/support/apiFixture.ts: Typed API request fixture.
+- src/support/utility/: API calls, endpoints, payloads, customer flows, in-memory data, test-data fetching, and JWT signing.
+- src/utils/: Reusable delay/retry helpers and PNG pixel comparison.
+- src/testData/: Static valid/invalid credentials and inventory data, Faker-generated customer data builders.
+- config/: Environment URLs and TEST_ENV selection, Zod-based environment validation.
+- cacerts/: Documentation and location for external certificate material (secrets are never committed).
+- codefresh/variables/: Non-secret pipeline variable templates and environment examples.
+- scripts/: Rerun failed-test automation.
+- .github/workflows/: GitHub Actions browser test and artifact pipeline.
+- Dockerfile/docker-compose.yml: Reproducible containerized execution.
+- eslint.config.js/.prettierrc.json: Linting and formatting quality gates.
+- ARCHITECTURE.md: Design decisions and test strategy.
+- INTERVIEW_GUIDE.md: Demo plan and senior interview talking points.
+- INTERVIEW_QUESTIONS.md: Detailed beginner-to-senior theory and installation reference.
+- SCENARIO_BASED_INTERVIEW_QUESTIONS.md: Top-level scenario index with UI/API live-coding preparation.
+- scenarios/ui/: Beginner, intermediate, and advanced UI scenario questions with code.
+- scenarios/api/: Beginner, intermediate, and advanced API scenario questions with code.
+- tests/scenario-based/ui/: Runnable UI scenario specs for navigation, login, dialogs, frames, files, network, Page Objects, accessibility, mobile, and isolation.
+- tests/scenario-based/api/: Runnable API scenario specs for status, login, JSON, CRUD, Zod contracts, authentication, retries, and negative security behavior.
+- Allure and HTML reports: Human-readable and CI reporting artifacts.
+
+What each folder is for:
+- tests/: Holds the actual Playwright test cases.
+- src/pages/: Stores page-related metadata or page object references.
+- src/support/: Contains reusable support code for UI actions, checks, and fixtures.
+- src/support/apiFixture.ts: Provides a typed fixture for API requests.
+- src/support/utility/: Contains advanced helpers for APIs, customer flows, database access, JWT handling, and setup logic.
+- src/testData/: Stores static test data used by tests, including customer data builders.
+- src/utils/: Contains general utility helpers such as image comparison and delay helpers.
+- config/: Keeps environment-specific configuration values and validation.
+- scripts/: Stores helper shell scripts for repeated tasks.
+- codefresh/: Contains CI pipeline configuration for running tests in Codefresh.
+- .github/: Holds GitHub-related workflow or configuration files.
+- cacerts/: Stores certificates used for secure connections.
+
+In short:
+- Tests live in tests/
+- Reusable logic lives in src/
+- Configuration lives in config/ and root config files
+- Automation helpers live in support/ and utils/

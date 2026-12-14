@@ -1,0 +1,59 @@
+11. Modules
+===========
+
+What it means:
+Modules are separate files that export values, types, or functions, and import them where needed.
+
+Why it matters:
+Modules organize code into focused units and avoid global namespace pollution. Interviewers will expect you to understand named exports, default exports, and module resolution.
+
+Example:
+```ts
+// math.ts
+export function add(a: number, b: number): number {
+  return a + b;
+}
+
+// app.ts
+import { add } from "./math";
+console.log(add(2, 3));
+```
+
+Key details:
+- Named exports allow multiple exports per file.
+- `export default` offers one primary export.
+- `import * as name` imports all named exports.
+- TypeScript module resolution depends on `module`, `moduleResolution`, and `paths` in `tsconfig.json`.
+
+Default export example:
+```ts
+// utils.ts
+export default function square(x: number) {
+  return x * x;
+}
+
+// app.ts
+import square from "./utils";
+console.log(square(4));
+```
+
+Interview-style explanation:
+"Modules let you split code into logical files and import only what you need. Named exports are good for utility groups, while default exports are good when a file has one main value."
+
+Common interview points:
+- Use named exports for multiple utilities.
+- Use default exports for a single main export.
+- Understand TypeScript path aliases and module resolution.
+
+Practice code:
+```ts
+// config.ts
+export const API_URL = "https://api.example.com";
+
+// app.ts
+import { API_URL } from "./config";
+console.log(API_URL);
+```
+
+Best practice:
+Keep exports small and meaningful. Prefer named exports in libraries for clarity and easier refactoring.

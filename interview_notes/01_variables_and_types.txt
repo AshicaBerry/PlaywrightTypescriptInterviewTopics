@@ -1,0 +1,62 @@
+1. Variables and Types
+======================
+
+What it means:
+Variables store values. TypeScript extends JavaScript by allowing explicit type annotations so the compiler can validate assignments before runtime.
+
+Why it matters in interviews:
+This is the foundation of TypeScript. Showing that you understand explicit types, inference, and how to avoid unsafe values is essential.
+
+Core idea:
+TypeScript's type system catches errors early by checking whether values match expected types. This reduces bugs and improves code maintainability.
+
+Example:
+```ts
+let name: string = "Alice";
+let age: number = 25;
+let isActive: boolean = true;
+```
+
+Key details:
+- `let` declares variables that can change.
+- `const` declares variables that cannot be reassigned.
+- Type annotations are optional if TypeScript can infer the type.
+- `any` disables type checking and should be avoided.
+- `unknown` is safer than `any` because it forces you to check the type before using the value.
+
+Example with inference:
+```ts
+let title = "Interview prep"; // inferred as string
+let count = 5; // inferred as number
+```
+
+Example with `any` and `unknown`:
+```ts
+let anything: any = 5;
+anything = "hello"; // allowed
+
+let mystery: unknown = "hello";
+if (typeof mystery === "string") {
+  console.log(mystery.toUpperCase());
+}
+```
+
+Interview-style explanation:
+"TypeScript variables can have explicit types or use inference. Using strict types makes your code self-documenting and helps the compiler catch mismatches before runtime."
+
+Common mistakes:
+- Assigning a string to a `number` variable.
+- Using `any` too freely and losing type safety.
+- Assuming `const` means immutability of object contents.
+
+Best practice:
+Prefer explicit types for public APIs and shared code, and allow inference in local scopes when the type is obvious.
+
+Practice code:
+```ts
+const email: string = "candidate@example.com";
+let score: number = 90;
+let passed: boolean = true;
+
+console.log(email, score, passed);
+```

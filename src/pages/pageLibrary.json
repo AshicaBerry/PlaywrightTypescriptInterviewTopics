@@ -1,0 +1,7 @@
+{
+  "login": "/login",
+  "secure": "/secure",
+  "logout": "/logout",
+  "apiStatus": "/api/status",
+  "apiItems": "/api/items"
+}

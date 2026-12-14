@@ -1,0 +1,71 @@
+12. Async and Await
+===================
+
+What it means:
+`async` and `await` are syntax for working with promises in a synchronous-looking way.
+
+Why it matters:
+Asynchronous operations are common in web apps, and interviewers expect you to understand promise control flow and error handling.
+
+Example:
+```ts
+async function fetchData(): Promise<string> {
+  return "done";
+}
+
+async function run() {
+  const result = await fetchData();
+  console.log(result);
+}
+```
+
+Key details:
+- `async` makes a function return a promise.
+- `await` pauses execution until the promise resolves.
+- Use `try/catch` for error handling.
+- `await` only works inside async functions.
+- Multiple awaits are sequential unless you run promises in parallel.
+
+Error handling example:
+```ts
+async function loadData() {
+  try {
+    const response = await fetch("/data");
+    const json = await response.json();
+    return json;
+  } catch (error) {
+    console.error("Failed to load data", error);
+    throw error;
+  }
+}
+```
+
+Parallel execution example:
+```ts
+const [a, b] = await Promise.all([fetchA(), fetchB()]);
+```
+
+Interview-style explanation:
+"Async/await simplifies promise-based code and makes it more readable. It is still promise-based under the hood, so error handling and concurrency rules remain important."
+
+Common interview points:
+- `await` pauses only the async function, not the whole program.
+- Use `Promise.all` to run independent awaitable operations in parallel.
+- Always handle promise rejection with `try/catch` or `.catch()`.
+
+Practice code:
+```ts
+async function greet(): Promise<string> {
+  return "Hello";
+}
+
+async function showMessage() {
+  const message = await greet();
+  console.log(message);
+}
+
+showMessage();
+```
+
+Best practice:
+Use async/await for readability, but keep concurrency in mind and avoid awaiting unrelated operations one by one.

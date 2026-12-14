@@ -1,0 +1,31 @@
+10. Generics
+============
+
+What it is:
+Generics let you create reusable components that work with different types.
+
+Why it is useful:
+- Avoids duplicating code for similar logic
+- Keeps code flexible and type-safe
+
+Simple example:
+```ts
+function identity<T>(value: T): T {
+  return value;
+}
+
+let result = identity<string>("hello");
+```
+
+How to use it in your code:
+- Use generics for functions, classes, or arrays that should work with many types
+
+Practice example:
+```ts
+function wrapInArray<T>(value: T): T[] {
+  return [value];
+}
+
+let arr = wrapInArray<number>(5);
+console.log(arr);
+```

@@ -1,0 +1,37 @@
+12. Async and Await
+===================
+
+What it is:
+Async and await are used to work with asynchronous code such as API calls or timers.
+
+Why it is useful:
+- Makes asynchronous code easier to read
+- Avoids callback-heavy code
+
+Simple example:
+```ts
+async function fetchData(): Promise<string> {
+  return "done";
+}
+
+async function run() {
+  let result = await fetchData();
+  console.log(result);
+}
+```
+
+How to use it in your code:
+- Use async for functions that need to wait
+- Use await inside them
+
+Practice example:
+```ts
+async function greet(): Promise<string> {
+  return "Hello";
+}
+
+async function showMessage() {
+  let message = await greet();
+  console.log(message);
+}
+```

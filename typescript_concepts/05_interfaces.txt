@@ -1,0 +1,37 @@
+5. Interfaces
+=============
+
+What it is:
+An interface defines the structure of an object.
+
+Why it is useful:
+- Makes code more predictable
+- Useful when many objects share the same shape
+
+Simple example:
+```ts
+interface User {
+  name: string;
+  age: number;
+}
+
+let person: User = { name: "Bob", age: 30 };
+```
+
+How to use it in your code:
+- Use interfaces for objects that repeat in your project
+
+Practice example:
+```ts
+interface Product {
+  id: number;
+  name: string;
+  price: number;
+}
+
+let laptop: Product = {
+  id: 1,
+  name: "Laptop",
+  price: 800
+};
+```

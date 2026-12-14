@@ -1,0 +1,54 @@
+6. Union Types
+===============
+
+What it means:
+A union type allows a value to be one of several specified types.
+
+Why it matters:
+Union types model flexible data while still preserving type checking. They are useful when values can come in different formats.
+
+Example:
+```ts
+let value: string | number = "hello";
+value = 10;
+```
+
+Key details:
+- Use `|` to combine types.
+- When using a union type, you often need type narrowing.
+- Narrowing can be done with `typeof`, `instanceof`, or discriminated unions.
+
+Type narrowing example:
+```ts
+function printValue(input: string | number) {
+  if (typeof input === "string") {
+    console.log(input.toUpperCase());
+  } else {
+    console.log(input.toFixed(2));
+  }
+}
+```
+
+Interview-style explanation:
+"Union types allow a variable to accept multiple types while still enabling the compiler to enforce safe operations through type guards."
+
+Common interview points:
+- `string | number` is not the same as `any`.
+- Use narrowing before calling type-specific methods.
+- Discriminated unions are powerful for modeling variant data.
+
+Practice code:
+```ts
+type Result = { success: true; value: number } | { success: false; error: string };
+
+function handleResult(result: Result) {
+  if (result.success) {
+    console.log(result.value);
+  } else {
+    console.error(result.error);
+  }
+}
+```
+
+Best practice:
+Keep union types explicit and use type guards so the compiler knows which branch is active.

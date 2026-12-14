@@ -1,0 +1,32 @@
+3. Objects
+==========
+
+What it is:
+An object groups related data together using key-value pairs.
+
+Why it is useful:
+- Helps organize data clearly
+- Commonly used for API responses and UI data
+
+Simple example:
+```ts
+let user: { name: string; age: number } = {
+  name: "Alice",
+  age: 25
+};
+```
+
+How to use it in your code:
+- Define the expected shape of the object
+- Use clear property names
+
+Practice example:
+```ts
+let employee = {
+  name: "Sam",
+  role: "QA",
+  age: 28
+};
+
+console.log(employee.name);
+```

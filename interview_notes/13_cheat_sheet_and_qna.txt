@@ -1,0 +1,138 @@
+TypeScript Cheat Sheet and Interview Q&A
+========================================
+
+1. interface vs type
+--------------------
+- interface: best for object shapes and class implementations.
+- type: best for unions, tuples, and primitive aliases.
+- interface can be extended and declaration-merged.
+- type can represent more constructs, like `string | number`.
+
+Example:
+```ts
+interface User {
+  name: string;
+  age: number;
+}
+
+type ID = string | number;
+```
+
+Interview answer:
+"Use interfaces for object shapes and data contracts, especially when you want to extend or merge them. Use type aliases for unions, tuples, and when you need to express a more complex type."
+
+2. union vs intersection
+------------------------
+- Union: `A | B` means value can be A or B.
+- Intersection: `A & B` means value must satisfy both A and B.
+
+Example:
+```ts
+type Success = { success: true; value: string };
+type Failure = { success: false; error: string };
+type Result = Success | Failure;
+
+type Identified = { id: number } & { name: string };
+```
+
+Interview answer:
+"A union means one of multiple possibilities, while an intersection means combining multiple shapes into one. Use unions for variants and intersections for merging properties."
+
+3. async/await vs Promise.then()
+---------------------------------
+- `Promise.then()` uses callbacks for resolved values.
+- `async/await` makes async code look synchronous.
+
+Example with then:
+```ts
+fetch(url)
+  .then(response => response.json())
+  .then(data => console.log(data))
+  .catch(err => console.error(err));
+```
+
+Example with async/await:
+```ts
+async function load() {
+  try {
+    const response = await fetch(url);
+    const data = await response.json();
+    console.log(data);
+  } catch (err) {
+    console.error(err);
+  }
+}
+```
+
+Interview answer:
+"`async/await` is syntactic sugar over promises. It improves readability and error handling without changing the underlying promise behavior."
+
+4. any vs unknown
+------------------
+- `any` disables all type checking.
+- `unknown` preserves safety by requiring type checks before use.
+
+Example:
+```ts
+let value: any = 5;
+value = "hello";
+
+let safe: unknown = "hello";
+if (typeof safe === "string") {
+  console.log(safe.toUpperCase());
+}
+```
+
+Interview answer:
+"Prefer `unknown` over `any` when you need a safe fallback type. `any` should be avoided because it bypasses TypeScript's protections."
+
+5. readonly vs const
+---------------------
+- `const` is for variables that cannot be reassigned.
+- `readonly` is for object properties that cannot be changed after initialization.
+
+Example:
+```ts
+const x = 5;
+
+interface Config {
+  readonly host: string;
+}
+
+const config: Config = { host: "localhost" };
+// config.host = "127.0.0.1"; // error
+```
+
+Interview answer:
+"Use `const` for variables and `readonly` for properties. `const` does not make nested object fields immutable."
+
+6. interface not instantiable
+-----------------------------
+- Interfaces describe type shape.
+- They cannot be used with `new`.
+
+Example:
+```ts
+interface User {
+  name: string;
+}
+
+// const u = new User(); // error
+```
+
+Interview answer:
+"Interfaces are compile-time only and cannot be instantiated. They define contracts that objects or classes can implement."
+
+Sample interview Q&A
+--------------------
+Q: What is the difference between `interface` and `type`?
+A: Interface is for object shapes and can be extended/merged. Type is more flexible for unions and tuples.
+
+Q: When should you use `unknown` instead of `any`?
+A: Use `unknown` when you need safety for an unknown value and want the compiler to enforce type checks before usage.
+
+Q: How do you handle multiple independent async operations?
+A: Use `Promise.all` with `await` to run them in parallel, e.g. `const [a, b] = await Promise.all([fetchA(), fetchB()]);`.
+
+Q: Can interfaces define methods?
+A: Yes. Interfaces can include method signatures, but they still cannot be instantiated directly.

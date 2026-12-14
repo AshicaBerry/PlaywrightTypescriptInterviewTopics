@@ -1,0 +1,70 @@
+8. Classes
+==========
+
+What it means:
+Classes define a blueprint for objects that include properties and methods. TypeScript adds visibility modifiers and type annotations to classes.
+
+Why it matters:
+Classes are useful for domain models, services, and reusable object behavior. Interviewers check whether you understand constructors, access modifiers, and class typing.
+
+Example:
+```ts
+class Person {
+  name: string;
+
+  constructor(name: string) {
+    this.name = name;
+  }
+
+  greet() {
+    console.log("Hello, " + this.name);
+  }
+}
+```
+
+Key details:
+- `public`: default visibility.
+- `private`: only accessible inside the class.
+- `protected`: accessible in subclasses.
+- `readonly`: property cannot be changed after initialization.
+- Parameter properties combine declaration and assignment.
+
+Example with modifiers:
+```ts
+class Car {
+  constructor(public readonly brand: string, private speed: number = 0) {}
+
+  showBrand() {
+    console.log(this.brand);
+  }
+}
+
+const myCar = new Car("Tesla");
+myCar.showBrand();
+// myCar.brand = "Ford"; // error
+```
+
+Interview-style explanation:
+"Classes encapsulate state and behavior. TypeScript enhances them with visibility modifiers and readonly properties, helping enforce class invariants."
+
+Common interview points:
+- Class properties can be initialized in the constructor.
+- `private` members are not visible outside the class.
+- Use `protected` when subclasses need access.
+
+Practice code:
+```ts
+class User {
+  constructor(public name: string, private age: number) {}
+
+  describe() {
+    return `${this.name} is ${this.age}`;
+  }
+}
+
+const user = new User("Alice", 28);
+console.log(user.describe());
+```
+
+Best practice:
+Use classes for stateful objects and keep business logic inside methods instead of free functions when it maps to a domain concept.

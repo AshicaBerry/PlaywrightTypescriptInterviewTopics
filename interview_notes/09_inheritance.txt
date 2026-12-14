@@ -1,0 +1,85 @@
+9. Inheritance
+==============
+
+What it means:
+Inheritance allows one class to extend another, reusing its properties and methods while adding or overriding behavior.
+
+Why it matters:
+Inheritance is a core object-oriented pattern. Interviewers want to know whether you can model relationships correctly and avoid misuse.
+
+Example:
+```ts
+class Animal {
+  speak() {
+    console.log("Animal speaks");
+  }
+}
+
+class Dog extends Animal {
+  speak() {
+    console.log("Dog barks");
+  }
+}
+```
+
+Key details:
+- `extends` creates a subclass.
+- `super()` calls the parent constructor.
+- Methods can be overridden in subclasses.
+- Polymorphism means a subclass instance can be used where the parent type is expected.
+
+Example with `super` and polymorphism:
+```ts
+class Vehicle {
+  constructor(public make: string) {}
+
+  describe() {
+    console.log(`Vehicle: ${this.make}`);
+  }
+}
+
+class Car extends Vehicle {
+  constructor(make: string, public model: string) {
+    super(make);
+  }
+
+  describe() {
+    console.log(`Car: ${this.make} ${this.model}`);
+  }
+}
+
+let v: Vehicle = new Car("Tesla", "Model 3");
+v.describe();
+```
+
+Interview-style explanation:
+"Inheritance lets a subclass share behavior from a base class and override parts of it. It is useful for modeling is-a relationships but should not be overused."
+
+Common interview points:
+- Use inheritance for true hierarchical relationships.
+- Prefer composition over inheritance when the relationship is not strict.
+- Abstract classes can define shared behavior that subclasses must implement.
+
+Practice code:
+```ts
+abstract class Shape {
+  constructor(public color: string) {}
+  abstract area(): number;
+}
+
+class Rectangle extends Shape {
+  constructor(color: string, public width: number, public height: number) {
+    super(color);
+  }
+
+  area() {
+    return this.width * this.height;
+  }
+}
+
+const rect = new Rectangle("blue", 10, 5);
+console.log(rect.area());
+```
+
+Best practice:
+Use inheritance carefully and prefer composition for flexible design. Use abstract classes when shared behavior should be enforced.

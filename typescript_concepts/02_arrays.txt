@@ -1,0 +1,28 @@
+2. Arrays
+=========
+
+What it is:
+An array stores multiple values in one variable.
+
+Why it is useful:
+- Keeps related values together
+- Useful for lists such as names, IDs, or settings
+
+Simple example:
+```ts
+let numbers: number[] = [1, 2, 3, 4];
+let names: string[] = ["John", "Jane"];
+```
+
+How to use it in your code:
+- Use number[] for numeric lists
+- Use string[] for text lists
+
+Practice example:
+```ts
+let products: string[] = ["Laptop", "Mouse", "Keyboard"];
+
+for (let product of products) {
+  console.log(product);
+}
+```

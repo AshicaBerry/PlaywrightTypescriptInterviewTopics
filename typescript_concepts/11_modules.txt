@@ -1,0 +1,35 @@
+11. Modules
+===========
+
+What it is:
+Modules let you split code into separate files and reuse it with imports and exports.
+
+Why it is useful:
+- Keeps code organized
+- Makes projects easier to maintain
+
+Simple example:
+```ts
+// math.ts
+export function add(a: number, b: number): number {
+  return a + b;
+}
+
+// app.ts
+import { add } from "./math";
+console.log(add(2, 3));
+```
+
+How to use it in your code:
+- Export reusable functions or variables from one file
+- Import them into another file
+
+Practice example:
+```ts
+// utils.ts
+export const PI = 3.14;
+
+// main.ts
+import { PI } from "./utils";
+console.log(PI);
+```

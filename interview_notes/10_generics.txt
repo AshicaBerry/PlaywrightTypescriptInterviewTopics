@@ -1,0 +1,58 @@
+10. Generics
+============
+
+What it means:
+Generics let you write code that works with many types while preserving type safety. They use type parameters like `<T>` that are filled in when the function or class is used.
+
+Why it matters:
+Generics are essential for reusable APIs and libraries. Interviewers often ask about generic functions, constraints, and generic classes.
+
+Example:
+```ts
+function identity<T>(value: T): T {
+  return value;
+}
+```
+
+Key details:
+- `T` is a placeholder for a type.
+- The actual type is inferred or provided explicitly.
+- Constraints (`extends`) restrict the allowed types.
+- Generic classes and interfaces are also possible.
+
+Example with constraints:
+```ts
+function merge<T extends object, U extends object>(obj1: T, obj2: U) {
+  return { ...obj1, ...obj2 };
+}
+```
+
+Example with generic class:
+```ts
+class Box<T> {
+  constructor(public value: T) {}
+}
+
+const numberBox = new Box<number>(123);
+```
+
+Interview-style explanation:
+"Generics make code reusable and type-safe. Instead of writing the same logic for each type, you define the behavior once using a type parameter."
+
+Common interview points:
+- Generic type inference often removes the need to specify `<T>` explicitly.
+- Constraints ensure the generic parameter supports required operations.
+- Use generics for collections, wrappers, and utility functions.
+
+Practice code:
+```ts
+function wrapInArray<T>(value: T): T[] {
+  return [value];
+}
+
+const strings = wrapInArray("hello");
+const numbers = wrapInArray(5);
+```
+
+Best practice:
+Use generics for reusable utilities and types, and add constraints only when needed to preserve safety.

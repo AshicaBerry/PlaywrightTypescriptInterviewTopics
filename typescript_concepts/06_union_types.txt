@@ -1,0 +1,28 @@
+6. Union Types
+===============
+
+What it is:
+A union type allows a variable to hold more than one type.
+
+Why it is useful:
+- Useful when a value can be different types
+- Improves flexibility while keeping safety
+
+Simple example:
+```ts
+let value: string | number = "hello";
+value = 10;
+```
+
+How to use it in your code:
+- Use | to combine types
+
+Practice example:
+```ts
+function printValue(input: string | number) {
+  console.log(input);
+}
+
+printValue("Hello");
+printValue(42);
+```

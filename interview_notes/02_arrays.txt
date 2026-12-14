@@ -1,0 +1,57 @@
+2. Arrays
+=========
+
+What it means:
+Arrays store multiple values in a single container. In TypeScript, you can specify the type of values the array must contain.
+
+Why it matters:
+Arrays are fundamental for lists, queues, and results from database or API calls. Type safety prevents invalid values from sneaking in.
+
+Example:
+```ts
+let numbers: number[] = [1, 2, 3, 4];
+let names: string[] = ["John", "Jane"];
+```
+
+Key details:
+- `number[]` or `Array<number>` are equivalent.
+- Tuples represent arrays with fixed types and positions.
+- Readonly arrays prevent mutation.
+
+Tuple example:
+```ts
+type Point = [number, number];
+let point: Point = [10, 20];
+```
+
+Readonly array example:
+```ts
+const ids: readonly number[] = [1, 2, 3];
+// ids.push(4); // error
+```
+
+Interview-style explanation:
+"Typed arrays help ensure that each element is the expected type. This reduces runtime surprises and makes methods like map/filter safer."
+
+Useful operations:
+- `push()` adds an item
+- `pop()` removes the last item
+- `map()` transforms items
+- `filter()` selects items
+
+Practice code:
+```ts
+let cities: string[] = ["London", "Paris", "Rome"];
+
+cities.push("Berlin");
+console.log(cities);
+
+const upperCaseCities = cities.map(city => city.toUpperCase());
+console.log(upperCaseCities);
+```
+
+Common subtlety:
+An array typed as `string[]` cannot hold a number, but `any[]` can accept anything, which defeats the purpose of type safety.
+
+Best practice:
+Use specific typed arrays or tuples, and avoid `any[]` unless you truly need a heterogeneous collection.

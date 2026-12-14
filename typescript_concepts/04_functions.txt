@@ -1,0 +1,32 @@
+4. Functions
+============
+
+What it is:
+A function is a reusable block of code that performs a task.
+
+Why it is useful:
+- Reduces repetition
+- Makes code easier to maintain
+
+Simple example:
+```ts
+function add(a: number, b: number): number {
+  return a + b;
+}
+
+console.log(add(2, 3));
+```
+
+How to use it in your code:
+- Define input types
+- Define the return type
+
+Practice example:
+```ts
+function multiply(x: number, y: number): number {
+  return x * y;
+}
+
+let result = multiply(4, 5);
+console.log(result);
+```

@@ -1,0 +1,13 @@
+services:
+  playwright:
+    build: .
+    working_dir: /framework
+    environment:
+      CI: 'true'
+      BASE_URL: http://host.docker.internal:4173
+    extra_hosts:
+      - 'host.docker.internal:host-gateway'
+    volumes:
+      - ./playwright-report:/framework/playwright-report
+      - ./test-results:/framework/test-results
+      - ./allure-results:/framework/allure-results

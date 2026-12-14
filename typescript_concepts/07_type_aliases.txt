@@ -1,0 +1,25 @@
+7. Type Aliases
+===============
+
+What it is:
+A type alias gives a custom name to a type.
+
+Why it is useful:
+- Makes complex types easier to read
+- Reduces repetition
+
+Simple example:
+```ts
+type ID = string | number;
+let userId: ID = 101;
+```
+
+How to use it in your code:
+- Use aliases for repeated or complex types
+
+Practice example:
+```ts
+type Status = "active" | "inactive";
+
+let currentStatus: Status = "active";
+```

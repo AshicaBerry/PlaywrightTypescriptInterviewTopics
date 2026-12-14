@@ -1,0 +1,46 @@
+7. Type Aliases
+===============
+
+What it means:
+A type alias assigns a name to a type expression. It can represent primitive types, unions, tuples, or object shapes.
+
+Why it matters:
+Type aliases are useful when a type is repeated or complex. They help keep code readable and maintainable.
+
+Example:
+```ts
+type ID = string | number;
+let userId: ID = 101;
+```
+
+Key details:
+- Type aliases can represent unions and tuples.
+- Aliases cannot be extended via declaration merging.
+- They can describe function signatures and mapped types.
+
+Example with alias and tuple:
+```ts
+type Status = "active" | "inactive";
+type Point = [number, number];
+
+let currentStatus: Status = "active";
+let point: Point = [10, 20];
+```
+
+Interview-style explanation:
+"A type alias gives a descriptive name to a type expression. Unlike interfaces, aliases can represent unions and tuples and are not merged by declaration."
+
+Common interview points:
+- `type` is ideal for unions and tuples.
+- `interface` is often preferred for object shapes and class contracts.
+- An alias cannot be reopened later like an interface can.
+
+Practice code:
+```ts
+type Response = { success: true; value: string } | { success: false; error: string };
+
+let result: Response = { success: true, value: "OK" };
+```
+
+Best practice:
+Use type aliases for complex types and unions, and use interfaces for object shapes that may need extension.

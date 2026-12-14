@@ -1,0 +1,31 @@
+1. Variables and Types
+======================
+
+What it is:
+Variables store values. In TypeScript, you can define the type of the value so the compiler can check for mistakes.
+
+Why it is useful:
+- Helps you avoid unexpected values
+- Makes code easier to read
+- Reduces bugs in larger projects
+
+Simple example:
+```ts
+let name: string = "Alice";
+let age: number = 25;
+let isActive: boolean = true;
+```
+
+How to use it in your code:
+- Use string for text
+- Use number for numbers
+- Use boolean for true/false
+
+Practice example:
+```ts
+let email: string = "test@example.com";
+let score: number = 100;
+let passed: boolean = true;
+
+console.log(email, score, passed);
+```

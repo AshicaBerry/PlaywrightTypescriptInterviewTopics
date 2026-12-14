@@ -1,0 +1,60 @@
+4. Functions
+============
+
+What it means:
+Functions are reusable blocks of logic. TypeScript lets you declare parameter types and return types, making function contracts explicit.
+
+Why it matters:
+Typed functions avoid invalid inputs and outputs. In interviews, you should demonstrate how to create clear and safe function definitions.
+
+Example:
+```ts
+function add(a: number, b: number): number {
+  return a + b;
+}
+```
+
+Key details:
+- Function parameters can be required, optional, or have default values.
+- Rest parameters accept multiple arguments.
+- Function overloads let the same function behave differently based on input.
+- The return type can be `void`, `Promise<T>`, or a concrete type.
+
+Optional and default parameters:
+```ts
+function greet(name: string, age?: number): string {
+  return `Hello ${name}` + (age ? `, age ${age}` : "");
+}
+
+function multiply(a: number, b: number = 2): number {
+  return a * b;
+}
+```
+
+Rest parameter example:
+```ts
+function sum(...values: number[]): number {
+  return values.reduce((acc, value) => acc + value, 0);
+}
+```
+
+Interview-style explanation:
+"TypeScript functions can express exactly what inputs they accept and what they return. This is the foundation of reliable APIs and reusable code."
+
+Common interview points:
+- `a?: number` means the parameter is optional.
+- `b: number = 2` means the parameter defaults to 2 when omitted.
+- Use explicit return types for public functions.
+
+Practice code:
+```ts
+function greet(name: string, age?: number): string {
+  return `Hello ${name}` + (age ? `, age ${age}` : "");
+}
+
+console.log(greet("Alice"));
+console.log(greet("Bob", 30));
+```
+
+Best practice:
+Use explicit types for parameters and returns, and avoid `any` in function signatures.

@@ -1,0 +1,23 @@
+version: '1.0'
+stages:
+  - quality
+  - test
+
+steps:
+  quality:
+    title: Typecheck lint and format
+    stage: quality
+    image: mcr.microsoft.com/playwright:v1.61.1-noble
+    commands:
+      - npm ci
+      - npm run quality
+
+  chromium_tests:
+    title: Playwright Chromium suite
+    stage: test
+    image: mcr.microsoft.com/playwright:v1.61.1-noble
+    commands:
+      - npm ci
+      - npm run test:chromium
+    on_success:
+      - echo "Chromium suite passed"

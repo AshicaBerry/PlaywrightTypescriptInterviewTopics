@@ -1,0 +1,77 @@
+5. Interfaces
+=============
+
+What it means:
+An interface defines the shape of an object or class contract. It describes which properties and methods are required.
+
+Why it matters:
+Interfaces are used extensively in TypeScript for object types, component props, and class definitions. They make contracts explicit and enable compile-time validation.
+
+Example:
+```ts
+interface User {
+  name: string;
+  age: number;
+}
+
+let person: User = { name: "Bob", age: 30 };
+```
+
+Key details:
+- Interfaces cannot be instantiated directly. They describe a type, not a value.
+- Interfaces are compile-time only and disappear after compilation.
+- Interfaces can extend other interfaces.
+- Interfaces support declaration merging.
+- They are usually preferred for object and class shapes.
+
+Example of extension:
+```ts
+interface Person {
+  name: string;
+}
+
+interface Employee extends Person {
+  employeeId: number;
+}
+
+let staff: Employee = { name: "Alice", employeeId: 101 };
+```
+
+Example of declaration merging:
+```ts
+interface Window {
+  title: string;
+}
+
+interface Window {
+  version: number;
+}
+
+let win: Window = { title: "Main", version: 2 };
+```
+
+Interview-style explanation:
+"An interface is a type contract describing the expected shape of an object or class. It cannot be instantiated because it only exists at compile time."
+
+Common interview points:
+- Interfaces describe types, not runtime values.
+- `class MyClass implements MyInterface` ensures the class has the required members.
+- Interfaces can be extended and merged, unlike type aliases.
+
+Practice code:
+```ts
+interface Product {
+  id: number;
+  name: string;
+  price: number;
+}
+
+let laptop: Product = {
+  id: 1,
+  name: "Laptop",
+  price: 800
+};
+```
+
+Best practice:
+Use interfaces for external object contracts and public APIs, especially when the shape may be extended later.

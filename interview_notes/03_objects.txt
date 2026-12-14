@@ -1,0 +1,65 @@
+3. Objects
+==========
+
+What it means:
+Objects are collections of key-value pairs. In TypeScript, each property can be typed, making the structure explicit.
+
+Why it matters:
+Objects model real-world entities, API responses, and application state. Type safety ensures the shape of those entities is correct.
+
+Example:
+```ts
+let user: { name: string; age: number } = {
+  name: "Alice",
+  age: 25
+};
+```
+
+Key details:
+- Optional properties use `?`.
+- Nested objects can have their own typed structure.
+- Index signatures allow dynamic keys.
+- Readonly properties prevent reassignment.
+
+Optional and readonly example:
+```ts
+let employee: { readonly id: number; name: string; role?: string } = {
+  id: 1,
+  name: "Sam"
+};
+// employee.id = 2; // error
+```
+
+Index signature example:
+```ts
+let settings: { [key: string]: string } = {
+  theme: "dark"
+};
+```
+
+Interview-style explanation:
+"Objects in TypeScript are typed by their properties. This lets us catch missing or extra fields, and it makes code that consumes object shapes safer."
+
+Common interview points:
+- Use object types or interfaces for structure.
+- Optional properties are useful for partial updates.
+- `readonly` is useful for immutable data.
+
+Practice code:
+```ts
+type Employee = {
+  id: number;
+  name: string;
+  role?: string;
+};
+
+let teamMember: Employee = {
+  id: 2,
+  name: "Nina"
+};
+
+console.log(teamMember.name);
+```
+
+Best practice:
+Define complex object shapes using interfaces or type aliases, and add optional or readonly modifiers as needed.
